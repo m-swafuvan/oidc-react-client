@@ -3,11 +3,11 @@ import { UserManager, WebStorageStateStore } from "oidc-client-ts";
 
 const userManager = new UserManager({
   authority: "https://localhost:5001",
-  client_id: "client-id",
+  client_id: "client-react",
   redirect_uri: "http://localhost:3000/callback",
   response_type: "code",
   scope: "openid profile email offline_access",
-  post_logout_redirect_uri: "http://localhost:3000",
+  post_logout_redirect_uri: "http://localhost:3000/signout-callback",
   automaticSilentRenew: false,
   loadUserInfo: false,
   userStore: new WebStorageStateStore({ store: window.localStorage }),
@@ -66,6 +66,15 @@ export const logout = async () => {
   } catch (error) {
     console.error("Logout error:", error);
     throw error;
+  }
+};
+
+export const handleLogoutRedirect = async () => {
+  try {
+    await userManager.signoutRedirectCallback();
+    console.log("Logout callback completed");
+  } catch (error) {
+    console.error("Logout callback error:", error);
   }
 };
 
